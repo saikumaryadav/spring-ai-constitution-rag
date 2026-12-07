@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: ics
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ics
+    username: postgres
+    password: postgres
+  config:
+    import: optional:classpath:secrets.properties
+  ai:
+    model:
+      chat: anthropic
+      embedding: transformers
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
+      chat:
+        options:
+          model: claude-haiku-5-5
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 384
